@@ -1,12 +1,12 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.0.1'
+	id 'org.springframework.boot' version '3.4.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'com.tyler'
 version = '0.0.1-SNAPSHOT'
-description = 'Tyler's workout tracker'
+description = 'Tyler\'s workout tracker'
 
 java {
 	toolchain {
@@ -20,10 +20,30 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	runtimeOnly 'org.postgresql:postgresql'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+sourceSets {
+	main {
+		java {
+			srcDirs = ['src/main/java']
+		}
+	}
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+task startTestEnvironment(type: Exec) {
+	group = 'docker'
+	description = 'Starts the local test environment using Docker Compose'
+	commandLine 'docker-compose', 'up', '-d'
 }
